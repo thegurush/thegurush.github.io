@@ -1,0 +1,12 @@
+{
+  "name": "Tap to Search Favorites Test",
+  "short_name": "TAP Test",
+  "icons": [
+    {
+      "src": "/tap-favorites-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

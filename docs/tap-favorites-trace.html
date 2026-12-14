@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tap to Search Favorites Trace</title>
+  <link rel="apple-touch-icon" href="https://tap-safari-favorites-diagnostic.antiquebadge8.chatgpt.site/verify/icons/apple-touch-icon.png">
+  <link rel="icon" href="https://tap-safari-favorites-diagnostic.antiquebadge8.chatgpt.site/verify/icons/apple-touch-icon.png">
+</head>
+<body>
+  <h1>Tap to Search Favorites Trace</h1>
+  <p>Tap Begin trace, then use Safari’s Share menu to save this page to Favorites.</p>
+  <button id="start" type="button">Begin trace</button>
+  <p id="status" role="status"></p>
+  <script>
+    const start = document.getElementById("start");
+    const status = document.getElementById("status");
+    start.addEventListener("click", async () => {
+      start.disabled = true;
+      try {
+        await fetch("https://tap-safari-favorites-diagnostic.antiquebadge8.chatgpt.site/verify/ready", {
+          method: "POST",
+          mode: "no-cors",
+          credentials: "omit",
+        });
+        status.textContent = "Ready. Add this page to Favorites, then open a new tab and look for the tile.";
+      } catch {
+        start.disabled = false;
+        status.textContent = "The trace did not start. Try Begin trace again.";
+      }
+    });
+  </script>
+  <p><a href="/pokemon-go-search/">Open Tap to Search</a></p>
+</body>
+</html>
